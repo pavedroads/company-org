@@ -42,6 +42,7 @@
 - [x] 4.5 Say in the name of every repository whose it is: `platform-` and `security-` for our own ten, `product-` for the six apps. First in `company-specs` and in the shared build, then by their lines, all sixteen in one change. See that nobody loses a right and no rule is gone for a moment, that the next run finds nothing to change, and that every check here calls the shared one by its new name. Then take `was` out of the sixteen lines, and see that nothing changes. The tests pass for a wrong name in `was`, and for one that goes too early.
   - Seen on 25 December: all sixteen in one change, the last one 35 seconds after its merge. Only the names were different afterwards, no rule and no right was gone, and the next run found nothing to change. Then `was` went out of the lines. The two repositories of our scanner got a second new name on the same day, because the first one did not say what they are for: `security-scanning` and `security-scanning-results`.
   - Seen on 26 December: `platform-cli` and `platform-archetypes` say better what is in them, and what belongs to all of us begins with `company-`: `company-org`, `company-specs` and `company-handbook`. An owner gave these five names by hand, seconds before their lines (pull requests 79 and 81). Each time the next run found nothing to change.
+- [x] 4.6 Draw the way of a line, and show it at the top of the README. The check of `platform-workflows` compares it with the lists here. Seen on 26 December, by hand: it found nothing wrong, and without `rota.yaml` in the drawing it named that list.
 
 ## 5. People
 
@@ -64,6 +65,7 @@
   - Seen on 25 December: the handbook is there, with `calendar.yaml`. Pave read it, and two days that come near got one card each on Platform's board. Open: nobody who did not write it has looked in it for the domain, the address of the demo, or what to do without the owner.
 - [ ] 6.5 Make the nightly copy, and write the page "A board or a repository is gone". Follow it: delete a test board by hand, bring it back, and compare every column and card. See that nobody can open the copy without our key.
   - Open: the copy is made and locked for Pave, with the key in `settings/pave.pub`. Nobody has opened one and put a board back with it, and no program does that yet.
+- [x] 6.6 Give each of the five wikis a drawing on its front page, and tell a new team in the template how to make its first one. The check of each wiki compares it with the apps of the team as they stand on `main`. Seen on 26 December, by hand: nothing was missing in the five, and without `recorder` in the drawing of Checkout the note named it, and the check stayed green.
 
 ## 7. Updates
 

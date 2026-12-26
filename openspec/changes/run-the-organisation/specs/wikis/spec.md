@@ -65,3 +65,11 @@ A page MAY carry a date. When it has passed, one card, and never a second one, S
 #### Scenario: The domain ends
 - **WHEN** `pavedroads.dev` ends in 30 days
 - **THEN** an issue for Platform names the day and the page with the steps
+
+### Requirement: The front page opens with a drawing
+
+The front page of a wiki SHALL show a drawing below its first sentences and outside the card of Pave: what the team answers for, who meets it there, or what others can ask it for. Its source SHALL lie beside the picture. When an app of the team has something that the drawing lacks, the next check of the wiki SHALL leave a note that names it, and stay green.
+
+#### Scenario: An app gets one more component
+- **WHEN** Leila adds a component to `app.yaml` of payments, and leaves the drawing of Checkout as it was
+- **THEN** the next check of that wiki leaves a note with the name of the component

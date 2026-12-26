@@ -24,4 +24,4 @@ No secret, no customer, no incident, no open flaw. Everybody can read these page
 
 ## Not there yet
 
-These pages are new, from {{today}}. Most of them wait for a first sentence from us. Is something missing? [Ask us](ask-us.md).
+These pages are new, from {{today}}. Most of them wait for a first sentence from us, and this one for its first drawing: [how to make one](https://pavedroads.github.io/company-handbook/do/change-a-drawing/). Is something missing? [Ask us](ask-us.md).
