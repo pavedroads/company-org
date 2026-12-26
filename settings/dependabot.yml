@@ -3,6 +3,7 @@
 # `platform-deployments` never gets the block `docker`: Dependabot would rewrite the files that say what runs, and a new image goes live as a release only.
 #
 # A version of somebody else's waits seven days, so that others can find a bad one first. One that mends a known flaw never waits.
+# OpenRiti and what runs beside it in the clusters are not here: Dependabot can't read `charts.list` in `platform-clusters`. Somebody from Platform looks once a month (`team-platform/org/calendar.yaml`).
 version: 2
 updates:
   - package-ecosystem: docker          # our own base images, and the cards in `platform-images`. Nothing to wait for
@@ -17,10 +18,6 @@ updates:
     schedule: {interval: weekly}
     cooldown: {default-days: 7}
     groups: {small: {update-types: [minor, patch]}}
-  - package-ecosystem: helm            # OpenRiti's charts
-    directories: ["**/*"]
-    schedule: {interval: weekly}
-    cooldown: {default-days: 7}
   - package-ecosystem: npm             # web packages, and what our own programs are built with
     directory: /
     schedule: {interval: weekly}
