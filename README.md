@@ -4,6 +4,10 @@ People, teams, repositories and GitHub's settings, as files. What it promises, a
 
 A line in a file lets somebody in, moves them or lets them go. A team gets its board and its wiki the same way. Nobody clicks, and whatever somebody clicked anyway is put right within the hour.
 
+![Somebody, or Pave for them, changes a line in company-org with a pull request. After the merge two programs put people, teams, repositories and settings on GitHub right, and look again every hour. The sign-in, Pave and the approval machine read the same files by themselves.](docs/drawings/one-line.png)
+
+*Its source is [one-line.drawio](docs/drawings/one-line.drawio), and [this is how to change it](https://pavedroads.github.io/company-handbook/do/change-a-drawing/).*
+
 **For whom:** everybody here who joins, leaves, starts a team or an app, or wants to know who may do what.
 
 ## What stands where

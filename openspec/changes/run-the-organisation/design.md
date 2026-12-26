@@ -4,6 +4,8 @@
 
 `company-org` belongs to Security, and Platform writes its programs. Tried on GitHub with two accounts: access follows a line within a second, and a member with Write can close a board but not delete it. GitHub took the security file on the Free plan, and gives an App without a key a token only for the named file, branch and event. Five of the six Apps are made.
 
+![Somebody, or Pave for them, changes a line in company-org with a pull request. After the merge two programs put people, teams, repositories and settings on GitHub right, and look again every hour. The sign-in, Pave and the approval machine read the same files by themselves.](../../../docs/drawings/one-line.png)
+
 ## Goals / Non-Goals
 
 - Goals: one truth in files, two programs as small as possible, and nothing that calls in.

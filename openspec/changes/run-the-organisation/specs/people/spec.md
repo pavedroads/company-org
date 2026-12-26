@@ -61,3 +61,15 @@ Below a pull request in `company-org` SHALL stand line by line what it would cha
 #### Scenario: Chloe can't take a week
 - **WHEN** Chloe asks Ravi to swap, and Ravi agrees
 - **THEN** from that Monday alarms call Ravi, not Chloe
+
+### Requirement: The README shows who follows a line
+
+The README SHALL open with a drawing of the way of a line: from a pull request to `main`, to the two programs that put GitHub right, and to everybody else who reads the files. It SHALL name every list of this repository.
+
+#### Scenario: A new list
+- **WHEN** somebody adds a list beside `rota.yaml`, and not to the drawing
+- **THEN** the check refuses the change, and names the list
+
+#### Scenario: Somebody new asks who reads it
+- **WHEN** Owen wants to know what follows a line in `teams/checkout.yaml`, and opens the README
+- **THEN** the drawing names GitHub, the sign-in, Pave and the approval machine
