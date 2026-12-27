@@ -15,15 +15,15 @@
 
 **Two programs, two workflow files, two Apps.** `people.yml` runs as `org-admin`, `settings.yml` as `org-settings`, because the right to change an organisation's settings includes the right to delete it. Looked at: Otterdog, plan B, has no boards. Terraform lacks two parts of the settings.
 
-**What each App may do** stands in `apps.yaml`. On GitHub their names begin with `pavedroads-`: short ones are taken. Programs go by the numbers of the contracts (`company-specs/words.js`), because a name can change and then go to somebody else. `pave-approval` may write issues, because it opens our alarms: from an App without that right GitHub drops the label and the person without a word (tried).
+**What each App may do** stands in `apps.yaml`. On GitHub their names begin with `pavedroads-`: short ones are taken. Programs go by the numbers of the contracts (`company-specs/words.js`), because a name can change and then go to somebody else. `approval` may write issues, because it opens our alarms: from an App without that right GitHub drops the label and the person without a word (tried).
 
-**People sign in through `sign-in`,** an App without any right. Our sign-in gets a token from GitHub for each person, and a stolen one then shows only what everybody can read. Looked at: `pave` and `security-scanning`, where it could change branches or write issues, and which only members of the organisation can use.
+**People sign in through `sign-in`,** an App without any right. Our sign-in gets a token from GitHub for each person, and a stolen one then shows only what everybody can read. Looked at: `platform` and `security-scanning`, where it could change branches or write issues, and which only members of the organisation can use.
 
 **Who sees an image is tried,** by fetching it without a sign-in, because GitHub gives no App a list. The names come from `platform-deployments`, `platform-images` and `platform-clusters`.
 
 **TypeScript on Node 26 with one package,** a YAML reader, copied into `company-org` with its checksum. Nothing is installed while a program holds a right. For the same reason the words of `company-specs` lie here as a copy to the letter, and a test compares it with the package of the commit that `package.json` names.
 
-**Every run compares everything.** A merge, Pave's hourly call and GitHub's timer start the same comparison with `main`. Whoever has Write can send such a call (tried). So what comes along counts only from the App `pave`: go on with these names, invite again. A commit that went around `pave-approval` is left out, and ends the run as failed.
+**Every run compares everything.** A merge, Pave's hourly call and GitHub's timer start the same comparison with `main`. Whoever has Write can send such a call (tried). So what comes along counts only from the App `platform`: go on with these names, invite again. A commit that went around the approval service is left out, and ends the run as failed.
 
 **Five plain lists** stand beside the team files. Four look like this:
 
@@ -51,7 +51,7 @@ The number of a board stands in the description of its GitHub team, because `org
 
 **What may start a workflow** is a policy. On the Free plan our App writes it into each repository: one for the whole organisation only looks switched on there.
 
-**Rules** are set for each public repository on the Free plan, and once for all on Team. One required check is enough, because `approval` waits for our others. `main` begins without it, or it would keep the code of `pave-approval` out. `versions` goes on last, and in a tool only after Pave has brought out one version of it. Where each one stands today says `settings/rules/where.yaml`.
+**Rules** are set for each public repository on the Free plan, and once for all on Team. One required check is enough, because `approval` waits for our others. `main` begins without it, or it would keep the code of the approval service out. `versions` goes on last, and in a tool only after Pave has brought out one version of it. Where each one stands today says `settings/rules/where.yaml`.
 
 ## Risks / Trade-offs
 

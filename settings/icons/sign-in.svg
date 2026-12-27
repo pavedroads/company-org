@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="An arrow into a door: people come in here">
+  <title>An arrow into a door: people come in here</title>
+  <rect width="512" height="512" fill="#A87606"/>
+  <path fill="#FFFFFF" stroke="#FFFFFF" stroke-width="28" stroke-linejoin="round" d="M176 106H392V406H176Z"/><path d="M96 256H176" fill="none" stroke="#FFFFFF" stroke-width="42" stroke-linecap="round"/><g fill="none" stroke="#A87606" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"><path d="M190 256H318"/><path d="M258 188 326 256 258 324"/></g>
+</svg>

@@ -169,11 +169,11 @@ test('three people from three teams stop the check too, two do not', async () =>
   assert.deepEqual([inTeam(hub, 'checkout').length, inTeam(hub, 'settlement').length], [3, 2])
 })
 
-test('a "go on" that the App pave did not send is refused', () => {
+test('a "go on" that the App `platform` did not send is refused', () => {
   const payload = JSON.stringify({ goOn: ['owen-price', 7], inviteAgain: ['yuki-tanaka'] })
-  const pave = String(robots.pave)
+  const pave = String(robots.platform)
   assert.deepEqual(fromPave(pave, payload), { goOn: ['owen-price'], again: ['yuki-tanaka'] })
-  for (const sender of ['12345678', String(robots['org-admin']), 'pavedroads-pave[bot]', '', undefined]) assert.deepEqual(fromPave(sender, payload), {}, sender)
+  for (const sender of ['12345678', String(robots['org-admin']), 'pavedroads-platform[bot]', '', undefined]) assert.deepEqual(fromPave(sender, payload), {}, sender)
   assert.deepEqual(fromPave(pave, 'null'), { goOn: [], again: [] })
   assert.match(readFileSync('.github/workflows/people.yml', 'utf8'), /^ +SENDER: \$\{\{ github\.event\.sender\.id \}\}$/m, 'the workflow hands over the number, and not the name')
 })

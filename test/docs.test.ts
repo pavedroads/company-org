@@ -60,3 +60,14 @@ test('the drawing of our Apps says what each one may do, and where it is install
     assert.deepEqual(where, [{ everywhere: 'In every repository', nowhere: 'Installed nowhere' }[sits] ?? sits.replace(/^in /, '').split(/, | and /).join(' ')], `${file}: where ${name} is installed is not as in apps.yaml`)
   }
 })
+
+test('each of our Apps has its icon: to change, to give to GitHub, and in the drawing', () => {
+  const apps = readYaml('settings/apps.yaml', read('settings/apps.yaml')).value as { name: string }[], at = 'settings/icons'
+  assert.deepEqual(readdirSync(join(ROOT, at)).sort(), apps.flatMap(({ name }) => [`${name}.png`, `${name}.svg`]).sort(), `${at} has a .svg and a .png for each App, and nothing else`)
+  const drawing = read('docs/drawings/apps.drawio')
+  for (const { name } of apps) {
+    const png = readFileSync(join(ROOT, at, `${name}.png`))
+    assert.deepEqual([png.toString('latin1', 1, 4), png.readUInt32BE(16), png.readUInt32BE(20)], ['PNG', 512, 512], `${name}.png is a picture of 512 by 512`)
+    assert.ok(drawing.includes(readFileSync(join(ROOT, at, `${name}.svg`)).toString('base64')), `the drawing of our Apps shows another picture than ${name}.svg`)
+  }
+})

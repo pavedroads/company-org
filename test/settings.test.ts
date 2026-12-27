@@ -6,11 +6,13 @@ import { settings, SETTINGS_MAY, type Options } from '../programs/settings.ts'
 import { GitHub } from '../programs/github.ts'
 import { readSettings } from '../programs/settings-files.ts'
 import { githubApps } from '../programs/specs/words.js'
-import { FILES, folderWith } from './company.ts'
+import { FILES, folderWith, old } from './company.ts'
 import { Settings } from './github-settings.ts'
 
-const NAMES = ['company-org', 'product-api-refunds', 'product-api-payouts', 'product-web-merchant-app', 'platform-deployments', 'platform-images']
-const LISTS = { 'repositories.yaml': `${FILES['repositories.yaml']}platform-images: platform\n` }
+/** An invented app that gets a new name in some of these tests. */
+const NOW = 'product-api-vouchers', OLD = old(NOW)
+const NAMES = ['company-org', 'product-api-refunds', 'product-api-payouts', 'product-web-merchant-app', 'platform-deployments', 'platform-images', NOW]
+const LISTS = { 'repositories.yaml': `${FILES['repositories.yaml']}platform-images: platform\n${NOW}: checkout\n` }
 
 function github(names = NAMES): Settings {
   const hub = new Settings()
@@ -54,21 +56,21 @@ test('a merge calls nobody for what it brings itself, and Security for what some
   assert.ok((await run(await settled(), folder, { before: join(before, 'nothing-here') })).details.length > 1, 'when nobody knows how it was, Security hears everything')
 })
 
-/** The files before refunds got its new name, and with it. Another rule changes in the same merge, and one list names refunds. */
+/** The files before vouchers got its new name, and with it. Another rule changes in the same merge, and one list names vouchers. */
 function newName(): { before: string, folder: string } {
-  const line = (text: string) => ({ 'repositories.yaml': LISTS['repositories.yaml'].replace('product-api-refunds: checkout', text) })
-  const before = folderWith(line('app-api-refunds: checkout')), folder = folderWith(line('product-api-refunds: {team: checkout, was: app-api-refunds}')), tags = join(folder, 'settings/rules/tags.json')
-  for (const [place, name] of [[before, 'app-api-refunds'], [folder, 'product-api-refunds']] as const) writeFileSync(join(place, 'settings/rules/where.yaml'), `wiki: everywhere\ntags: everywhere\nmain: everywhere\napproval: {everywhereBut: [${name}]}\nversions: everywhere\nstarts: everywhere\n`)
+  const line = (text: string) => ({ 'repositories.yaml': LISTS['repositories.yaml'].replace(`${NOW}: checkout`, text) })
+  const before = folderWith(line(`${OLD}: checkout`)), folder = folderWith(line(`${NOW}: {team: checkout, was: ${OLD}}`)), tags = join(folder, 'settings/rules/tags.json')
+  for (const [place, name] of [[before, OLD], [folder, NOW]] as const) writeFileSync(join(place, 'settings/rules/where.yaml'), `wiki: everywhere\ntags: everywhere\nmain: everywhere\napproval: {everywhereBut: [${name}]}\nversions: everywhere\nstarts: everywhere\n`)
   writeFileSync(tags, readFileSync(tags, 'utf8').replace(/"include": *\[[^\]]*\]/, '"include": ["refs/tags/another-*"]'))
   return { before, folder }
 }
 
-/** GitHub as the files before say, while app-api-refunds has its old name. No run makes that any more, because the check refuses such a list. */
+/** GitHub as the files before say, while vouchers has its old name. No run makes that any more, because the check refuses such a list. */
 async function early(before: string): Promise<Settings> {
   const hub = github(), folder = folderWith(LISTS), where = 'settings/rules/where.yaml'
-  writeFileSync(join(folder, where), readFileSync(join(before, where), 'utf8').replace('app-api-refunds', 'product-api-refunds'))
+  writeFileSync(join(folder, where), readFileSync(join(before, where), 'utf8').replace(OLD, NOW))
   assert.ok((await run(hub, folder)).good)
-  hub.notYet('product-api-refunds', 'app-api-refunds')
+  hub.notYet(NOW, OLD)
   return hub
 }
 
@@ -76,17 +78,17 @@ test('A rule was off when the repository got its new name', async () => {
   // people.yml and settings.yml start with the same merge, so the new name comes before this run, after it, or in the middle.
   for (const when of ['before', 'after', 'in the middle']) {
     const { before, folder } = newName(), hub = await early(before)
-    const it = hub.repos.get('app-api-refunds')!, rename = () => hub.fetch('https://api.github.com/repos/pavedroads/app-api-refunds', { method: 'PATCH', body: '{"name": "product-api-refunds"}' })
+    const it = hub.repos.get(OLD)!, rename = () => hub.fetch(`https://api.github.com/repos/pavedroads/${OLD}`, { method: 'PATCH', body: `{"name": "${NOW}"}` })
     it.rulesets.find(one => one.name === 'versions')!.enforcement = 'disabled'
     if (when === 'before') await rename()
     const fetch: typeof globalThis.fetch = async (input, init) => {
       const answer = await hub.fetch(input, init)
-      if (when === 'in the middle' && String(input).includes('/orgs/pavedroads/repos') && !hub.repos.has('product-api-refunds')) await rename()
+      if (when === 'in the middle' && String(input).includes('/orgs/pavedroads/repos') && !hub.repos.has(NOW)) await rename()
       return answer
     }
     const { details, good, said } = await run(hub, folder, { before, open: false, fetch })
     assert.ok(good, `${when}: ${said.join('\n')}`)
-    assert.deepEqual(details.map(line => line.split(':')[0]).sort(), ['product-api-refunds, rule tags', 'product-api-refunds, rule versions'], when)
+    assert.deepEqual(details.map(line => line.split(':')[0]).sort(), [`${NOW}, rule tags`, `${NOW}, rule versions`], when)
     assert.equal(it.rulesets.find(one => one.name === 'versions')!.enforcement, 'active', when)
   }
 })
@@ -94,21 +96,22 @@ test('A rule was off when the repository got its new name', async () => {
 test('a new name alone calls nobody', async () => {
   for (const when of ['before', 'after']) {
     const { before, folder } = newName(), hub = await early(before)
-    if (when === 'before') await hub.fetch('https://api.github.com/repos/pavedroads/app-api-refunds', { method: 'PATCH', body: '{"name": "product-api-refunds"}' })
+    if (when === 'before') await hub.fetch(`https://api.github.com/repos/pavedroads/${OLD}`, { method: 'PATCH', body: `{"name": "${NOW}"}` })
     const { details, good } = await run(hub, folder, { before, open: false })
     assert.deepEqual([good, details], [true, []], when)
-    assert.equal(hub.repos.get(when === 'before' ? 'product-api-refunds' : 'app-api-refunds')!.rulesets.find(one => one.name === 'tags')!.conditions.ref_name.include[0], 'refs/tags/another-*', when)
+    assert.equal(hub.repos.get(when === 'before' ? NOW : OLD)!.rulesets.find(one => one.name === 'tags')!.conditions.ref_name.include[0], 'refs/tags/another-*', when)
   }
 })
 
 test('our own get their new names in this minute: every rule stays, every image is still looked at, and nobody is called for the names', async () => {
-  const lines = (text: string) => ({ 'repositories.yaml': LISTS['repositories.yaml'].replace(/^platform-(deployments|images): platform$/gm, text) }), where = 'settings/rules/where.yaml'
-  const before = folderWith(lines('$1: platform')), folder = folderWith(lines('platform-$1: {team: platform, was: $1}'))
-  writeFileSync(join(before, where), readFileSync(join(folder, where), 'utf8').replaceAll('"platform-images"', '"images"'))
+  const two = ['platform-deployments', 'platform-images'], where = 'settings/rules/where.yaml'
+  const lines = (line: (name: string) => string) => ({ 'repositories.yaml': two.reduce((list, name) => list.replace(`${name}: platform\n`, `${line(name)}\n`), LISTS['repositories.yaml']) })
+  const before = folderWith(lines(name => `${old(name)}: platform`)), folder = folderWith(lines(name => `${name}: {team: platform, was: ${old(name)}}`))
+  writeFileSync(join(before, where), readFileSync(join(folder, where), 'utf8').replaceAll('"platform-images"', `"${old('platform-images')}"`))
   for (const when of ['before', 'after', 'in the middle']) {
     const hub = await settled(), all = () => JSON.stringify([...hub.repos.values()].map(({ id, rulesets, policies }) => [id, rulesets, policies]).sort())
-    for (const name of ['deployments', 'images']) hub.notYet(`platform-${name}`, name)
-    const were = all(), rename = async () => { for (const name of ['deployments', 'images']) await hub.fetch(`https://api.github.com/repos/pavedroads/${name}`, { method: 'PATCH', body: `{"name": "platform-${name}"}` }) }
+    for (const name of two) hub.notYet(name, old(name))
+    const were = all(), rename = async () => { for (const name of two) await hub.fetch(`https://api.github.com/repos/pavedroads/${old(name)}`, { method: 'PATCH', body: `{"name": "${name}"}` }) }
     hub.images.set('images/node-26', false)
     if (when === 'before') await rename()
     const fetch: typeof globalThis.fetch = async (input, init) => {
@@ -125,11 +128,11 @@ test('our own get their new names in this minute: every rule stays, every image 
 
 test('both names are there: the rules of the one with the new name go on, and the other one stops nobody', async () => {
   const hub = await settled(), { folder } = newName()
-  hub.repo('refunds', { private: true })
-  rule(hub, 'product-api-refunds', 'versions').enforcement = 'disabled'
+  hub.repo(OLD, { private: true })
+  rule(hub, NOW, 'versions').enforcement = 'disabled'
   assert.ok((await run(hub, folder)).good, 'GitHub answers no question about the rules of a private one')
-  assert.equal(rule(hub, 'product-api-refunds', 'versions').enforcement, 'active')
-  assert.deepEqual(hub.repos.get('refunds')!.rulesets, [])
+  assert.equal(rule(hub, NOW, 'versions').enforcement, 'active')
+  assert.deepEqual(hub.repos.get(OLD)!.rulesets, [])
 })
 
 test('An owner lets themself through', async () => {
@@ -203,7 +206,7 @@ test('A comment gives an order: the list of what may start a workflow is put rig
   assert.deepEqual(hub.repos.get('product-api-payouts')!.policies[0].conditions.workflow_path.include, ['~ALL'])
 })
 
-test('A check with the right name: only the App pave-approval can report it', () => {
+test('A check with the right name: only the App `approval` can report it', () => {
   const main = JSON.parse(readFileSync(join(import.meta.dirname, '../settings/rules/main.json'), 'utf8'))
   assert.deepEqual(main.rules.find((one: { type: string }) => one.type === 'required_status_checks').parameters.required_status_checks, [{ context: 'approval', integration_id: 6385411 }])
 })
@@ -216,7 +219,7 @@ test('a rule that no file knows, a strange App, a right too many, a token and a 
   hub.tokens.push({ id: 1 })
   hub.images.set('images/node-26', false)
   const { details } = await run(hub), all = details.join('\n')
-  for (const words of ['product-api-refunds has a rule by-hand', 'The App pave may write administration', 'The App somebody-elses is installed', 'there are 1 approved', "Strangers can't fetch ghcr.io/pavedroads/images/node-26"]) assert.ok(all.includes(words), words)
+  for (const words of ['product-api-refunds has a rule by-hand', 'The App platform may write administration', 'The App somebody-elses is installed', 'there are 1 approved', "Strangers can't fetch ghcr.io/pavedroads/images/node-26"]) assert.ok(all.includes(words), words)
   assert.deepEqual(hub.changes, [])
 })
 
@@ -246,8 +249,8 @@ test('an App that is switched off, or that hears of more than we said, is told',
   hub.apps[0]!.suspended_at = '2026-12-25T00:00:00Z'
   hub.apps[1]!.events = ['push']
   const { details } = await run(hub)
-  assert.ok(details.includes('The App pave is switched off'), details.join('\n'))
-  assert.ok(details.includes('The App pave-approval hears of push, and no file says so'))
+  assert.ok(details.includes('The App platform is switched off'), details.join('\n'))
+  assert.ok(details.includes('The App approval hears of push, and no file says so'))
 })
 
 test('a repository that has ended keeps what it has: nobody can change it any more', async () => {

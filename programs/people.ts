@@ -162,9 +162,9 @@ if (import.meta.main) {
   }
 }
 
-/** Whoever has Write can send such a call, so what comes with it counts from our App `pave` only. `sender`: the number of the account that sent it. */
+/** Whoever has Write can send such a call, so what comes with it counts from our App `platform` only. `sender`: the number of the account that sent it. */
 export function fromPave(sender = '', payload = ''): NonNullable<Options['yes']> {
-  if (!isRobot({ id: Number(sender) }, 'pave')) return {}
+  if (!isRobot({ id: Number(sender) }, 'platform')) return {}
   const said = JSON.parse(payload || '{}') ?? {}, names = (list: unknown) => Array.isArray(list) ? list.filter(one => typeof one === 'string') : []
   return { goOn: names(said.goOn), again: names(said.inviteAgain) }
 }
