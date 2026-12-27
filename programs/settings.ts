@@ -230,6 +230,7 @@ export function compareApps(apps: AppLine[], there: Installation[]): Difference[
   const found: Difference[] = [], say = (text: string) => found.push({ about: 'apps', say: text })
   for (const app of apps) {
     const now = there.find(one => one.app_id === app.id)
+    if (app.sits === 'nowhere') { if (now) say(`The App ${app.name} is installed, and apps.yaml says that it sits nowhere`); continue }
     if (!now) { say(`The App ${app.name} is not installed`); continue }
     const may: Record<string, string> = { ...app.may, metadata: 'read' }
     for (const right of new Set([...Object.keys(may), ...Object.keys(now.permissions)])) {

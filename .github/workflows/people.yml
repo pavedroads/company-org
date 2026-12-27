@@ -32,7 +32,7 @@ jobs:
       - run: npm run --silent people -- --write --before last/seen.json --keep seen.json --news pave-request.json --copy boards.locked
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
-          SENDER: ${{ github.event.sender.login }}
+          SENDER: ${{ github.event.sender.id }}
           PAYLOAD: ${{ toJSON(github.event.client_payload) }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() }}

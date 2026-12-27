@@ -1,8 +1,7 @@
 # Our GitHub Apps. No program can change them. The hourly check compares what each one may do with this file.
 # Once a month Security looks at which workflow each one trusts, and at its keys.
 # On GitHub each name starts with "pavedroads-", because short names belong to other people there.
-#
-# The sixth, `sign-in`, comes when an owner has made it: open to everybody, without any right. Until then `porthos` stands in.
+# Programs go by the numbers, never by the names: a name can change, and can go to somebody else.
 - name: pave
   id: 6385407
   client: Iv23lixn276ggBpLM04T
@@ -33,11 +32,18 @@
   sits: everywhere
   key: none
   trusts: {repository: company-org, workflow: settings.yml, branch: main, starts: [push, repository_dispatch, schedule]}
-- name: porthos
+- name: security-scanning
   id: 6385416
   client: Iv23liVeXX9GdJ72gkg1
-  does: writes findings, and signs ready
+  does: writes down what Porthos finds, and signs ready
   may: {contents: read, issues: write, attestations: write}
   sits: in security-scanning and security-scanning-results
   key: none
   trusts: {repository: security-scanning, workflow: look.yml, branch: main, starts: [schedule, repository_dispatch]}
+- name: sign-in
+  id: 6417790
+  client: Iv23liVurU6qc1iycgMI
+  does: proves who somebody is, for our sign-in, and nothing else
+  may: {}
+  sits: nowhere
+  key: none

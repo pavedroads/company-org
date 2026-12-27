@@ -52,7 +52,7 @@
   want: owners only
   seenBy: Security, monthly
 - what: Which workflow each App trusts, and its keys
-  want: as in apps.yaml, and no key for org-admin, org-settings and porthos
+  want: as in apps.yaml, and a key for pave and pave-approval only
   seenBy: Security, monthly
 - what: Everybody's right on a board
   want: none

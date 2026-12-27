@@ -5,6 +5,7 @@ import { test } from 'node:test'
 import { settings, SETTINGS_MAY, type Options } from '../programs/settings.ts'
 import { GitHub } from '../programs/github.ts'
 import { readSettings } from '../programs/settings-files.ts'
+import { githubApps } from '../programs/specs/words.js'
 import { FILES, folderWith } from './company.ts'
 import { Settings } from './github-settings.ts'
 
@@ -217,6 +218,15 @@ test('a rule that no file knows, a strange App, a right too many, a token and a 
   const { details } = await run(hub), all = details.join('\n')
   for (const words of ['product-api-refunds has a rule by-hand', 'The App pave may write administration', 'The App somebody-elses is installed', 'there are 1 approved', "Strangers can't fetch ghcr.io/pavedroads/images/node-26"]) assert.ok(all.includes(words), words)
   assert.deepEqual(hub.changes, [])
+})
+
+test('our six Apps have the numbers that every program goes by, and the one for the sign-in sits nowhere: whoever installs it is told', async () => {
+  const hub = await settled(), { settings: { apps } } = readSettings(join(import.meta.dirname, '..'), []), last = apps.at(-1)!
+  assert.deepEqual(Object.fromEntries(apps.map(app => [app.name, app.id])), githubApps)
+  assert.deepEqual([last.name, last.may, last.sits], ['sign-in', {}, 'nowhere'])
+  assert.doesNotMatch((await run(hub)).details.join('\n'), /The App/)
+  hub.apps.push({ app_id: last.id, app_slug: 'pavedroads-sign-in', permissions: { metadata: 'read' }, events: [], repository_selection: 'all', suspended_at: null })
+  assert.ok((await run(hub)).details.includes('The App sign-in is installed, and apps.yaml says that it sits nowhere'))
 })
 
 test('an App that is switched off, or that hears of more than we said, is told', async () => {

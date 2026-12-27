@@ -15,9 +15,9 @@
 
 **Two programs, two workflow files, two Apps.** `people.yml` runs as `org-admin`, `settings.yml` as `org-settings`, because the right to change an organisation's settings includes the right to delete it. Looked at: Otterdog, plan B, has no boards. Terraform lacks two parts of the settings.
 
-**What each App may do** stands in `apps.yaml`. On GitHub their names begin with `pavedroads-`: short ones are taken. `pave-approval` may write issues, because it opens our alarms: from an App without that right GitHub drops the label and the person without a word (tried).
+**What each App may do** stands in `apps.yaml`. On GitHub their names begin with `pavedroads-`: short ones are taken. Programs go by the numbers of the contracts (`company-specs/words.js`), because a name can change and then go to somebody else. `pave-approval` may write issues, because it opens our alarms: from an App without that right GitHub drops the label and the person without a word (tried).
 
-**People sign in through `sign-in`,** an App without any right. Our sign-in gets a token from GitHub for each person, and a stolen one then shows only what everybody can read. Looked at: `pave` and `porthos`, where it could change branches or write issues, and which only members of the organisation can use.
+**People sign in through `sign-in`,** an App without any right. Our sign-in gets a token from GitHub for each person, and a stolen one then shows only what everybody can read. Looked at: `pave` and `security-scanning`, where it could change branches or write issues, and which only members of the organisation can use.
 
 **Who sees an image is tried,** by fetching it without a sign-in, because GitHub gives no App a list. The names come from `platform-deployments`, `platform-images` and `platform-clusters`.
 

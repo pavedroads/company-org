@@ -24,6 +24,7 @@ import { GitHub } from './github.ts'
 import { readRules, rulesFor, stands, STARTS, type Rules } from './rules.ts'
 import { look, type Seen } from './seen.ts'
 import { writeNews } from './news.ts'
+import { isRobot } from './specs/words.js'
 
 export type Options = {
   folder: string
@@ -161,9 +162,9 @@ if (import.meta.main) {
   }
 }
 
-/** Whoever has Write can send such a call, so what comes with it counts from our App `pave` only. */
+/** Whoever has Write can send such a call, so what comes with it counts from our App `pave` only. `sender`: the number of the account that sent it. */
 export function fromPave(sender = '', payload = ''): NonNullable<Options['yes']> {
-  if (sender !== 'pavedroads-pave[bot]') return {}
+  if (!isRobot({ id: Number(sender) }, 'pave')) return {}
   const said = JSON.parse(payload || '{}') ?? {}, names = (list: unknown) => Array.isArray(list) ? list.filter(one => typeof one === 'string') : []
   return { goOn: names(said.goOn), again: names(said.inviteAgain) }
 }
