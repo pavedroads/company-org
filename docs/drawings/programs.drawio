@@ -46,7 +46,7 @@
       <mxGeometry x="628" y="44" width="230" height="60" as="geometry" />
      </mxCell>
     </UserObject>
-    <UserObject label="&lt;b style=&quot;font-size:19px;color:#4B3785;font-family:Courier New&quot;&gt;specs/ yaml/&lt;/b&gt;&lt;br&gt;copies, nothing is installed" link="https://github.com/pavedroads/company-org/tree/main/programs/specs" id="copies">
+    <UserObject label="&lt;b style=&quot;font-size:17px;color:#4B3785;font-family:Courier New&quot;&gt;company-specs/ yaml/&lt;/b&gt;&lt;br&gt;copies, nothing is installed" link="https://github.com/pavedroads/company-org/tree/main/programs/company-specs" id="copies">
      <mxCell style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#F2EEFB;strokeColor=#B0A0DC;strokeWidth=2;align=left;verticalAlign=middle;spacing=10;spacingLeft=4;spacingRight=0;fontFamily=Helvetica;fontSize=17;fontColor=#594C80;fontStyle=0;" vertex="1" parent="read">
       <mxGeometry x="870" y="44" width="236" height="60" as="geometry" />
      </mxCell>

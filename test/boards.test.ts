@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import { FILES, folderWith, github, run, settled } from './company.ts'
 import type { StandIn } from './github.ts'
-import { robots } from '../programs/specs/words.js'
+import { robots } from '../programs/company-specs/words.js'
 
 const boardOf = (hub: StandIn, title: string) => hub.boards.find(board => board.title === title)!
 const LATER = '2099-01-01T00:00:00.000Z'

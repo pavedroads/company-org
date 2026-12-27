@@ -43,7 +43,7 @@ The first lines of each file say how to start it.
 | [`news.ts`](news.ts) | locks what strangers may not read. Only Pave, our platform program, can open it | `people.ts`, `settings.ts` |
 | [`copy.ts`](copy.ts) | copies the template and every team's board once a night, because GitHub keeps nothing of a deleted one | `people.ts` |
 | [`last-seen.sh`](last-seen.sh) | fetches what the last run of `people.yml` saw | `ci.yml`, `people.yml` |
-| [`specs/`](specs) | a copy of [our own words](https://github.com/pavedroads/company-specs): which names repositories have, and which numbers the accounts of our Apps | all four |
+| [`company-specs/`](company-specs) | a copy of [our own words](https://github.com/pavedroads/company-specs): which names repositories have, and which numbers the accounts of our Apps | all four |
 | [`yaml/`](yaml) | a copy of a program that reads YAML | all four |
 
 `settings.ts` does the steps 2 to 5 by itself, in one file.
@@ -52,7 +52,7 @@ The first lines of each file say how to start it.
 
 - **A change that is not on the list never leaves.** `PEOPLE_MAY` in `change.ts` and `SETTINGS_MAY` in `settings.ts` name every call that may change something, and `github.ts` stops any other one. None of them deletes a repository, a board or a team.
 - **No line in the lists makes somebody an owner, a maintainer or an Admin.** `github.ts` stops that too.
-- **No package is installed while a run holds a right.** Node starts these files as they are. That is why `specs/` and `yaml/` are copies.
+- **No package is installed while a run holds a right.** Node starts these files as they are. That is why `company-specs/` and `yaml/` are copies.
 - **No secret in the open.** Everybody can read our runs. So they print only what strangers may read, and lock the rest.
 
 ## Change something here
