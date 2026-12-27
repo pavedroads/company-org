@@ -1,7 +1,7 @@
 // Reads the lists and the team files of this repository. Everything that is wrong is named with its file and line.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { appOf, appRepository, componentTypes, longestName, namesOf, plain, tools } from './specs/words.js'
+import { appOf, appRepository, componentTypes, longestName, namesOf, plain, tools } from './company-specs/words.js'
 import { CORE_SCHEMA, load, YAMLException } from './yaml/reader.ts'
 
 export const ORGANISATION = 'pavedroads'

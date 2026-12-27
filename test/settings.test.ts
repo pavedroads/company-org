@@ -5,7 +5,7 @@ import { test } from 'node:test'
 import { settings, SETTINGS_MAY, type Options } from '../programs/settings.ts'
 import { GitHub } from '../programs/github.ts'
 import { readSettings } from '../programs/settings-files.ts'
-import { githubApps } from '../programs/specs/words.js'
+import { githubApps } from '../programs/company-specs/words.js'
 import { FILES, folderWith, old } from './company.ts'
 import { Settings } from './github-settings.ts'
 

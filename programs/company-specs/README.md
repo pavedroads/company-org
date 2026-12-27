@@ -7,5 +7,5 @@ It lies here so that our two programs fetch nothing while they hold a right. A t
 To take a newer one:
 
 1. `npm install --save-dev --save-exact "github:pavedroads/company-specs#COMMIT"`
-2. `cp node_modules/@pavedroads/company-specs/words.js programs/specs/`
+2. `cp node_modules/@pavedroads/company-specs/words.js programs/company-specs/`
 3. Run `npm test`.

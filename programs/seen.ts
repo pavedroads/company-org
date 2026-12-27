@@ -2,7 +2,7 @@
 import { namesOnGitHub, ORGANISATION, type Org } from './files.ts'
 import { GitHub, GitHubSaid } from './github.ts'
 import { STARTS } from './rules.ts'
-import { isRobot } from './specs/words.js'
+import { isRobot } from './company-specs/words.js'
 
 export type SeenPerson = { login: string, number: number, maintainer: boolean }
 export type SeenTeam = { slug: string, node: string, description: string, people: SeenPerson[], waiting: string[] }

@@ -72,4 +72,4 @@ The README SHALL open with a drawing of the way of a line: from a pull request t
 
 #### Scenario: Somebody new asks who reads it
 - **WHEN** Owen wants to know what follows a line in `teams/checkout.yaml`, and opens the README
-- **THEN** the drawing names GitHub, the sign-in, Pave and the approval machine
+- **THEN** the drawing names GitHub, the sign-in, Pave and the approval service

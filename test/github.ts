@@ -1,7 +1,7 @@
 // A stand-in for GitHub: one organisation in memory that answers like the real one, its odd sides included.
 // Tried on the real one on 24 and 25 December: an owner always shows as maintainer of a team, a repository made with a click has no rules,
 // GitHub says yes to a setting that it ignores, no App may change who can see a board, and a new repository holds one commit called "Initial commit".
-import { robots } from '../programs/specs/words.js'
+import { robots } from '../programs/company-specs/words.js'
 
 type Body = Record<string, any>
 type Answer = { status: number, body?: unknown, headers?: Record<string, string> }

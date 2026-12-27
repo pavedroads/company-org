@@ -29,7 +29,7 @@ function no(now: Files, before: Files = BEFORE): string[] {
 
 test('the words are those of company-specs, to the letter', () => {
   const words = (path: string) => readFileSync(join(import.meta.dirname, '..', path), 'utf8')
-  assert.equal(words('programs/specs/words.js'), words('node_modules/@pavedroads/company-specs/words.js'))
+  assert.equal(words('programs/company-specs/words.js'), words('node_modules/@pavedroads/company-specs/words.js'))
 })
 
 /** GitHub, and what the last run saw, right before these repositories got their new names. No run makes that any more, because the check refuses such a list. */

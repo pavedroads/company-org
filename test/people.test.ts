@@ -6,7 +6,7 @@ import { test } from 'node:test'
 import { forEverybody, fromPave } from '../programs/people.ts'
 import { plan } from '../programs/plan.ts'
 import type { Seen } from '../programs/seen.ts'
-import { robots } from '../programs/specs/words.js'
+import { robots } from '../programs/company-specs/words.js'
 import { FILES, folderWith, github, inTeam, run, settled, type Files } from './company.ts'
 
 const teamFile = (name: string, from: string, to: string) => ({ [`teams/${name}.yaml`]: FILES[`teams/${name}.yaml`]!.replace(from, to) })

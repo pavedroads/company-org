@@ -24,7 +24,7 @@ import { GitHub } from './github.ts'
 import { readRules, rulesFor, stands, STARTS, type Rules } from './rules.ts'
 import { look, type Seen } from './seen.ts'
 import { writeNews } from './news.ts'
-import { isRobot } from './specs/words.js'
+import { isRobot } from './company-specs/words.js'
 
 export type Options = {
   folder: string
