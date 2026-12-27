@@ -72,3 +72,15 @@ Each public repository SHALL carry `main` (a pull request, and the check `approv
 #### Scenario: An App gets a better name
 - **WHEN** an owner gives one of our Apps another name on GitHub, and a stranger takes the old one
 - **THEN** every program goes on with ours, and none listens to the stranger
+
+### Requirement: Two folders explain themselves
+
+`settings/README.md` SHALL say what each file there is for, who makes GitHub so, and where it shows on GitHub. `programs/README.md` SHALL say what each program there answers, who starts it, and whether it can change GitHub. Each SHALL open with a drawing of its folder, and `settings/` SHALL also show our Apps. The check SHALL refuse a file that is missing there, and a drawing that gives an App other rights or another place than `apps.yaml`.
+
+#### Scenario: A new rule file
+- **WHEN** somebody adds a file to `settings/rules/`, and neither the page nor the drawing names it
+- **THEN** the check refuses the change, and names the file
+
+#### Scenario: An App that is not among the installed ones
+- **WHEN** an owner misses `sign-in` on GitHub's page of installed Apps, and opens `settings/`
+- **THEN** the page says why that is right, and where the App stands instead
