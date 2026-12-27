@@ -273,7 +273,7 @@ function people({ org, seen, today, again = [] }: Wanted, belongs: Map<string, S
 
   for (const { name, number } of org.accounts.values()) {
     const login = loginOf.get(number), today_ = login ?? seen.names[number]
-    if (today_ && !same(today_, name)) notes.push({ to: 'security', say: `${name} has another name on GitHub now. The number is right, so their access stays. Write the new name into our files.` })
+    if (today_ && !same(today_, name)) notes.push({ to: 'security', say: `${name} has another name on GitHub now. The number is right, so their access there stays. Write the new name into our files. They make new passkeys then.` })
     if (login) {
       for (const slug of teamsOf(name)) if (!seenTeam.get(slug)?.people.some(person => person.number === number)) {
         if (!seenTeam.get(slug)?.waiting.some(one => same(one, login))) changes.push({ say: `${name} joins ${slug}`, about: name, do: { kind: 'let person in', login, team: slug } })
