@@ -143,7 +143,11 @@ async function compare(github: GitHub, org: Org, wanted: Settings, fetch: typeof
   for (const { what, want, field, look, where } of wanted.buttons) {
     const click = (more: string) => found.push({ about: 'buttons', say: `${what}: ${more}, and should be ${want}. Only an owner can change that: ${where}.` })
     if (field) for (const [name, value] of Object.entries(field)) if (!same(value, organisation[name])) click(`${name} is ${show(organisation[name])}`)
-    if (look === 'apps') found.push(...compareApps(wanted.apps, await github.all(`${O}/installations`, 'installations')))
+    if (look === 'apps') {
+      // An App that is installed nowhere has no installation that could show its rights. Its own page does, and it stands there under its name, so its number is compared too.
+      const pages = await Promise.all(wanted.apps.filter(app => app.sits === 'nowhere').map(app => github.get<Page>(`/apps/${ORGANISATION}-${app.name}`)))
+      found.push(...compareApps(wanted.apps, await github.all(`${O}/installations`, 'installations'), pages))
+    }
     if (look === 'tokens') {
       const tokens = (await github.all(`${O}/personal-access-tokens`)).length, asked = (await github.all(`${O}/personal-access-token-requests`)).length
       if (tokens + asked) click(`there are ${tokens} approved and ${asked} asked for`)
@@ -225,18 +229,29 @@ async function starts(github: GitHub, { name, at }: Place, events: string[]): Pr
   return [{ about: `starts ${name}`, say: `${name}: the list of what may start a workflow is ${show(list)} (${now?.enforcement}, for ${forAll ? 'all workflows' : show(now.conditions)}), and should be ${show(events)} for all`, fix: () => github.send('PUT', `${path}/${it.id}`, want) }]
 }
 
-type Installation = { app_id: number, app_slug: string, permissions: Record<string, string>, events: string[], repository_selection: string, suspended_at: string | null }
-export function compareApps(apps: AppLine[], there: Installation[]): Difference[] {
+type Rights = { permissions: Record<string, string>, events: string[] }
+type Installation = Rights & { app_id: number, app_slug: string, repository_selection: string, suspended_at: string | null }
+/** What GitHub shows to everybody about a public App. */
+type Page = Rights & { id: number }
+export function compareApps(apps: AppLine[], there: Installation[], pages: (Page | undefined)[]): Difference[] {
   const found: Difference[] = [], say = (text: string) => found.push({ about: 'apps', say: text })
-  for (const app of apps) {
-    const now = there.find(one => one.app_id === app.id)
-    if (app.sits === 'nowhere') { if (now) say(`The App ${app.name} is installed, and apps.yaml says that it sits nowhere`); continue }
-    if (!now) { say(`The App ${app.name} is not installed`); continue }
-    const may: Record<string, string> = { ...app.may, metadata: 'read' }
+  const compare = (app: AppLine, may: Record<string, string>, now: Rights) => {
     for (const right of new Set([...Object.keys(may), ...Object.keys(now.permissions)])) {
       if (may[right] !== now.permissions[right]) say(`The App ${app.name} may ${now.permissions[right] ? `${now.permissions[right]} ${right}` : `do nothing with ${right}`}, and apps.yaml says ${may[right] ?? 'nothing'}`)
     }
     if (now.events.length) say(`The App ${app.name} hears of ${now.events.join(', ')}, and no file says so`)
+  }
+  for (const app of apps) {
+    const now = there.find(one => one.app_id === app.id)
+    if (app.sits === 'nowhere') {
+      if (now) say(`The App ${app.name} is installed, and apps.yaml says that it sits nowhere`)
+      const page = pages.find(one => one?.id === app.id)
+      if (page) compare(app, app.may, page)
+      else say(`The App ${app.name} does not stand at https://github.com/apps/${ORGANISATION}-${app.name}, where everybody has to see it`)
+      continue
+    }
+    if (!now) { say(`The App ${app.name} is not installed`); continue }
+    compare(app, { ...app.may, metadata: 'read' }, now)
     if ((now.repository_selection === 'all') !== (app.sits === 'everywhere')) say(`The App ${app.name} sits in ${now.repository_selection} repositories, and apps.yaml says ${app.sits}`)
     if (now.suspended_at) say(`The App ${app.name} is switched off`)
   }

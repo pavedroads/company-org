@@ -229,6 +229,18 @@ test('our six Apps have the numbers that every program goes by, and the one for 
   assert.ok((await run(hub)).details.includes('The App sign-in is installed, and apps.yaml says that it sits nowhere'))
 })
 
+test('the App for the sign-in has no installation, so its own page is read: a right, another number or no page is told', async () => {
+  const hub = await settled(), at = '/apps/pavedroads-sign-in', page = hub.there.get(at)!, told = async () => (await run(hub)).details.filter(one => one.startsWith('The App'))
+  Object.assign(page, { permissions: { issues: 'write' }, events: ['push'] })
+  assert.deepEqual(await told(), ['The App sign-in may write issues, and apps.yaml says nothing', 'The App sign-in hears of push, and no file says so'])
+  const gone = ['The App sign-in does not stand at https://github.com/apps/pavedroads-sign-in, where everybody has to see it']
+  hub.there.set(at, { id: 1, permissions: {}, events: [] })
+  assert.deepEqual(await told(), gone, 'somebody else has the name')
+  hub.there.delete(at)
+  assert.deepEqual(await told(), gone, 'it is private now, or gone')
+  assert.deepEqual(hub.changes, [])
+})
+
 test('an App that is switched off, or that hears of more than we said, is told', async () => {
   const hub = await settled()
   hub.apps[0]!.suspended_at = '2026-12-25T00:00:00Z'
