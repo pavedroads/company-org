@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { load } from '../programs/yaml/reader.ts'
+import { old } from './company.ts'
 import { StandIn, type Repo } from './github.ts'
 
 type Body = Record<string, any>
@@ -74,7 +75,7 @@ export class Settings extends StandIn {
     }
     if (rest === '/code-security-configuration') return this.attached.has(repo.name) ? ok({ status: 'enforced', configuration: this.configuration }) : { status: 404 }
     if (!rest && method === 'PATCH' && body.name && this.attached.delete(repo.name)) this.attached.add(body.name)     // it hangs on the repository, not on its name
-    if (rest === '/contents/' && ['images', 'platform-images'].includes(repo.name)) return ok([{ name: 'README.md' }, { name: 'node-26.yaml' }])
+    if (rest === '/contents/' && [old('platform-images'), 'platform-images'].includes(repo.name)) return ok([{ name: 'README.md' }, { name: 'node-26.yaml' }])
     return super.repository(method, repo, rest, query, body)
   }
 }

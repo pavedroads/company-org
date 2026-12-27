@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Three people: who is in which team">
+  <title>Three people: who is in which team</title>
+  <rect width="512" height="512" fill="#6B52B0"/>
+  <mask id="gap"><rect width="512" height="512" fill="#fff"/><g fill="#000" stroke="#000" stroke-width="52" stroke-linejoin="round"><circle cx="256" cy="168" r="64" stroke="none"/><path d="M168 408V346C168 291 205 258 256 258S344 291 344 346V408Z"/></g></mask><g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"><g mask="url(#gap)"><circle cx="126" cy="203" r="45" stroke="none"/><path d="M72 382V328C72 295 95 274 126 274S180 295 180 328V382Z"/><circle cx="386" cy="203" r="45" stroke="none"/><path d="M332 382V328C332 295 355 274 386 274S440 295 440 328V382Z"/></g><circle cx="256" cy="168" r="64" stroke="none"/><path d="M168 408V346C168 291 205 258 256 258S344 291 344 346V408Z"/></g>
+</svg>

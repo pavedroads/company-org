@@ -105,7 +105,7 @@ test('payouts changes team', async () => {
   const ours = hub.issue('product-api-payouts', 'marta-nowak')
   hub.person(99, 'a-stranger')
   hub.issue('product-api-payouts', 'a-stranger')
-  hub.issue('product-api-payouts', 'pavedroads-pave-approval[bot]', { labels: ['alarm'] })
+  hub.issue('product-api-payouts', 'pavedroads-approval[bot]', { labels: ['alarm'] })
   const after = await run(hub, folderWith({ 'repositories.yaml': repositories.replace('product-api-payouts: settlement', 'product-api-payouts: checkout') }), { before: before.seen })
   assert.ok(after.good)
   assert.deepEqual(Object.fromEntries(hub.repos.get('product-api-payouts')!.teams), { checkout: 'push' })

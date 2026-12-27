@@ -47,11 +47,11 @@ Some settings have only a button. `buttons.yaml` SHALL name each, the value we w
 
 ### Requirement: Four rule files guard code and versions
 
-Each public repository SHALL carry `main` (a pull request, and the check `approval` from `pave-approval` alone), `tags` (nobody moves or deletes a version) and `versions` (only the App `pave` makes one). A team's wiki has `wiki` instead of `main`. Nobody SHALL go around a rule, owners included. At first `main` goes without the check, until `pave-approval` runs. `versions` comes last.
+Each public repository SHALL carry `main` (a pull request, and the check `approval` from the approval service alone), `tags` (nobody moves or deletes a version) and `versions` (only the App `platform` makes one). A team's wiki has `wiki` instead of `main`. Nobody SHALL go around a rule, owners included. At first `main` goes without the check, until the approval service runs. `versions` comes last.
 
 #### Scenario: A check with the right name
 - **WHEN** a workflow on Leila's branch reports a check called `approval` that passed
-- **THEN** GitHub still waits for the one from `pave-approval`
+- **THEN** GitHub still waits for the one from the approval service
 
 ### Requirement: Only what is on the list starts a workflow
 

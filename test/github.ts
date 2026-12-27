@@ -31,7 +31,7 @@ export class StandIn {
 
   constructor() {
     this.person(1, 'a-real-account', 'admin')
-    for (const app of ['pave', 'pave-approval', 'org-admin', 'org-settings', 'security-scanning'] as const) this.person(robots[app], `pavedroads-${app}[bot]`)
+    for (const app of ['platform', 'approval', 'org-admin', 'org-settings', 'security-scanning'] as const) this.person(robots[app], `pavedroads-${app}[bot]`)
     this.board('Template', { columns: COLUMNS })
   }
 

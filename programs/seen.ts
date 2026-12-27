@@ -153,7 +153,7 @@ export async function openIssues(github: GitHub, org: Org, repository: string, s
   const ours = new Set([...org.accounts.values()].map(account => account.number))
   const issues = await github.all(`/repos/${ORGANISATION}/${repository}/issues?state=open${since ? `&since=${since}` : ''}`).catch(error => { if (error.status === 404) return []; throw error })
   return issues.filter(issue => {
-    const byUs = ours.has(issue.user?.id) || isRobot(issue.user, 'pave', 'pave-approval', 'org-admin', 'org-settings', 'security-scanning')
+    const byUs = ours.has(issue.user?.id) || isRobot(issue.user, 'platform', 'approval', 'org-admin', 'org-settings', 'security-scanning')
     const alarm = issue.labels.some((label: { name: string } | string) => (typeof label === 'string' ? label : label.name) === 'alarm')
     return byUs && !alarm && !issue.pull_request && issue.created_at >= since
   }).map(issue => ({ node: issue.node_id, repository, number: issue.number }))

@@ -39,6 +39,7 @@ An owner clicks these by hand. **A line here changes nothing on GitHub.** It say
 | File | Says | On GitHub |
 |---|---|---|
 | [`apps.yaml`](apps.yaml) | each of our Apps: its rights, and where it is installed. [See below](#our-apps) | [Registered GitHub Apps](https://github.com/organizations/pavedroads/settings/apps), [Installed GitHub Apps](https://github.com/organizations/pavedroads/settings/installations) |
+| [`icons/`](icons) | a picture for each of our Apps, under its name: the `.svg` to change, and the `.png` made from it, because GitHub takes no `.svg`. [See below](#the-icons) | the page of the registered App: Display information |
 | [`buttons.yaml`](buttons.yaml) | every other button: what we want there, and who looks, the program every hour or Security once a month | the page under `where`. The monthly lines have none |
 
 ### Updates: when newer versions are offered to us
@@ -83,6 +84,21 @@ What the words in `apps.yaml` mean:
 **An App needs one more right?** Change its line and its box in the drawing, and Security agrees. Then an owner clicks twice: the right at the registered App, and a yes at the installed one. Until then `settings.yml` is red. Never add a right only to make an error go away.
 
 An App needs a new key, or does not work? [The pages for owners](https://github.com/pavedroads/team-platform/blob/main/org/github.md#our-six-apps).
+
+### The icons
+
+So that you see on GitHub which program did something, each App has its own icon. The colour says whose App it is: gold for Platform, purple for Security.
+
+| | App | The picture |
+|---|---|---|
+| <img src="icons/platform.png" width="40" alt=""> | `platform` | layers on a thick base: the platform that carries every app |
+| <img src="icons/approval.png" width="40" alt=""> | `approval` | a seal with a check mark: a yes that counts |
+| <img src="icons/org-admin.png" width="40" alt=""> | `org-admin` | people: who is in which team |
+| <img src="icons/org-settings.png" width="40" alt=""> | `org-settings` | a gear: the settings |
+| <img src="icons/security-scanning.png" width="40" alt=""> | `security-scanning` | a magnifying glass on a shield: our scanner |
+| <img src="icons/sign-in.png" width="40" alt=""> | `sign-in` | an arrow into a door |
+
+**A new icon, or a new App?** Draw the `.svg` with one white sign on a plain square, in the colour of the team: `#A87606` or `#6B52B0`. GitHub cuts it to a circle, so keep the corners empty. Save it as `.png` too, 512 by 512 pixels. After the merge an owner opens the App under [Registered GitHub Apps](https://github.com/organizations/pavedroads/settings/apps), uploads the `.png` under "Display information", and gives the badge the same colour. The drawing above shows the icons too, so it changes with them.
 
 ## The rules
 

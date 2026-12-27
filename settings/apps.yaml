@@ -3,14 +3,14 @@
 # On GitHub each name starts with "pavedroads-", because short names belong to other people there.
 # Programs go by the numbers, never by the names: a name can change, and can go to somebody else.
 # What each word means, and why `sign-in` is installed nowhere, stands in README.md beside this file, with a picture.
-- name: pave
+- name: platform
   id: 6385407
   client: Iv23lixn276ggBpLM04T
   does: opens and merges pull requests, makes versions, and starts timed runs
   may: {contents: write, pull_requests: write, workflows: write, issues: write, deployments: write, checks: read, actions: read, attestations: read}
   sits: everywhere
   key: in the key service
-- name: pave-approval
+- name: approval
   id: 6385411
   client: Iv23liM3ghwU9vjqGjlj
   does: sets the check that lets a pull request in, and opens an issue for an alarm or for a no in security-scanning-results
@@ -36,7 +36,7 @@
 - name: security-scanning
   id: 6385416
   client: Iv23liVeXX9GdJ72gkg1
-  does: writes down what Porthos finds, and signs ready
+  does: writes down what our scanner finds, and signs ready
   may: {contents: read, issues: write, attestations: write}
   sits: in security-scanning and security-scanning-results
   key: none

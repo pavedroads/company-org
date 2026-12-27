@@ -52,7 +52,7 @@
   want: owners only
   seenBy: Security, monthly
 - what: Which workflow each App trusts, its keys, in which repositories it sits, and where the App sign-in sends people back to
-  want: as in apps.yaml, and a key for pave and pave-approval only. The App sign-in knows one address, http://login.pavedroads.localhost:7080/realms/pavedroads/broker/github/endpoint. Its tokens end after eight hours, and device flow is off
+  want: as in apps.yaml, and a key for the Apps platform and approval only. The App sign-in knows one address, http://login.pavedroads.localhost:7080/realms/pavedroads/broker/github/endpoint. Its tokens end after eight hours, and device flow is off
   seenBy: Security, monthly
 - what: Everybody's right on a board
   want: none

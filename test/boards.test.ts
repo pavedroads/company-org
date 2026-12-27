@@ -102,8 +102,8 @@ test('Two that stay away', async () => {
   const { hub, before } = await settled()
   hub.person(99, 'a-stranger')
   hub.issue('product-api-refunds', 'a-stranger', { created_at: LATER })
-  hub.issue('product-api-refunds', 'pavedroads-pave[bot]#4711', { created_at: LATER })                  // it only has the name
-  hub.issue('product-api-refunds', 'pavedroads-pave-approval[bot]', { created_at: LATER, labels: [{ name: 'alarm' }] })
+  hub.issue('product-api-refunds', 'pavedroads-platform[bot]#4711', { created_at: LATER })                  // it only has the name
+  hub.issue('product-api-refunds', 'pavedroads-approval[bot]', { created_at: LATER, labels: [{ name: 'alarm' }] })
   hub.issue('product-api-refunds', 'leila-haddad', { created_at: LATER, pull_request: {} })
   await run(hub, folderWith(), { before: before.seen })
   assert.deepEqual(boardOf(hub, 'Checkout').cards, [])
@@ -111,7 +111,7 @@ test('Two that stay away', async () => {
 
 test('an issue of one of our Apps lands in Inbox, whatever name the App has now', async () => {
   const { hub, before } = await settled()
-  const issues = (['pave', 'pave-approval', 'org-admin', 'org-settings', 'security-scanning'] as const).map(app => hub.issue('product-api-refunds', `a-new-name[bot]#${robots[app]}`, { created_at: LATER }))
+  const issues = (['platform', 'approval', 'org-admin', 'org-settings', 'security-scanning'] as const).map(app => hub.issue('product-api-refunds', `a-new-name[bot]#${robots[app]}`, { created_at: LATER }))
   await run(hub, folderWith(), { before: before.seen })
   assert.deepEqual(boardOf(hub, 'Checkout').cards, issues.map(issue => issue.node_id))
 })
@@ -153,7 +153,7 @@ test('a run that breaks off after making a board does not make a second one', as
 })
 
 test('somebody else made a board called Checkout before us, also a robot that only has our name: it stays as it is, and Checkout gets one of ours', async () => {
-  const hub = github(), theirs = ['chloe-dubois', 'pavedroads-org-admin#4711', 'pavedroads-pave'].map(creator => hub.board('Checkout', { creator }))
+  const hub = github(), theirs = ['chloe-dubois', 'pavedroads-org-admin#4711', 'pavedroads-platform'].map(creator => hub.board('Checkout', { creator }))
   const after = await run(hub, folderWith()), ours = hub.boards.filter(board => board.title === 'Checkout' && !theirs.includes(board))
   assert.ok(after.good, after.said.join('\n'))
   assert.deepEqual([ours.length, ours[0]?.creator, theirs.map(board => board.shared.size)], [1, 'pavedroads-org-admin', [0, 0, 0]])

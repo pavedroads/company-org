@@ -1,5 +1,5 @@
 {
-  "name": "@pavedroads/org",
+  "name": "@pavedroads/company-org",
   "version": "0.0.0",
   "description": "People, teams, repositories and GitHub's settings, as files",
   "license": "MIT",
@@ -14,7 +14,7 @@
     "settings": "node programs/settings.ts"
   },
   "devDependencies": {
-    "@pavedroads/specs": "github:pavedroads/company-specs#eaaea974fee87a25f9cafee6c762ce853b3c1d3d",
+    "@pavedroads/company-specs": "github:pavedroads/company-specs#df7db1a276fde7f604a3d6f959f6dcb70b3899c4",
     "@types/node": "26.6.12",
     "typescript": "7.1.2"
   }
