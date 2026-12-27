@@ -2,8 +2,7 @@
 # Once a month Security looks at which workflow each one trusts, and at its keys.
 # On GitHub each name starts with "pavedroads-", because short names belong to other people there.
 # Programs go by the numbers, never by the names: a name can change, and can go to somebody else.
-# `sits` says where an App is installed, and so where its rights count. `sign-in` is installed nowhere, on purpose: it has no right. Each of us authorizes it once, at the first sign-in.
-# So it is not under "Installed GitHub Apps" of the organisation, but only under its "Developer settings", "GitHub Apps".
+# What each word means, and why `sign-in` is installed nowhere, stands in README.md beside this file, with a picture.
 - name: pave
   id: 6385407
   client: Iv23lixn276ggBpLM04T

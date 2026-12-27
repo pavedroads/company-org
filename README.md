@@ -20,8 +20,9 @@ A line in a file lets somebody in, moves them or lets them go. A team gets its b
 | [`guests.yaml`](guests.yaml) | who may look for up to 30 days |
 | [`rota.yaml`](rota.yaml) | who is on call, week by week |
 | [`strong-accounts.yaml`](strong-accounts.yaml) | the two accounts that open each strong door |
-| [`settings/`](settings) | GitHub's settings, in GitHub's own words |
+| [`settings/`](settings) | GitHub's settings, in GitHub's own words. [What each file is for](settings/README.md) |
 | [`wiki/`](wiki) | the five pages that the wiki of a new team begins with |
+| [`programs/`](programs) | the programs that make GitHub so. [How they are built](programs/README.md) |
 
 You want to change one of these? Change the line and open a pull request. Below it stands, line by line, what the merge would do to people, teams and repositories. The settings are compared after the merge.
 
