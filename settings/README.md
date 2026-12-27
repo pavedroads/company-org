@@ -2,7 +2,7 @@
 
 GitHub's settings, as files. Change a line here, and a program sets it on GitHub. What has only a button there, an owner clicks.
 
-![On the left the files of settings/ in five groups: patterns, guards, clicks, updates and a public key. In the middle who makes it so: the workflows people.yml and settings.yml, an owner by hand, and Pave. On the right where it shows on GitHub. The two files under clicks wait for an owner, and settings.yml checks every hour what GitHub shows to a program.](../docs/drawings/settings.png)
+![On the left the files of settings/ in five groups: patterns, guards, clicks, updates and a public key. In the middle who makes it so: the workflows people.yml and settings.yml, an owner by hand, and Pave. On the right where it shows on GitHub. What stands under clicks waits for an owner, and settings.yml checks every hour what GitHub shows to a program.](../docs/drawings/settings.png)
 
 *Its source is [settings.drawio](../docs/drawings/settings.drawio), and [this is how to change it](https://pavedroads.github.io/company-handbook/do/change-a-drawing/).*
 
@@ -39,7 +39,7 @@ An owner clicks these by hand. **A line here changes nothing on GitHub.** It say
 | File | Says | On GitHub |
 |---|---|---|
 | [`apps.yaml`](apps.yaml) | each of our Apps: its rights, and where it is installed. [See below](#our-apps) | [Registered GitHub Apps](https://github.com/organizations/pavedroads/settings/apps), [Installed GitHub Apps](https://github.com/organizations/pavedroads/settings/installations) |
-| [`icons/`](icons) | a picture for each of our Apps, under its name: the `.svg` to change, and the `.png` made from it, because GitHub takes no `.svg`. [See below](#the-icons) | the page of the registered App: Display information |
+| [`icons/`](icons) | a picture for each of our Apps, under its name: the `.svg` to change, and the `.png` made from it, because GitHub takes no `.svg`. [See below](#the-icons) | the page of the registered App: Display information. No program of ours looks whether it is there |
 | [`buttons.yaml`](buttons.yaml) | every other button: what we want there, and who looks, the program every hour or Security once a month | the page under `where`. The monthly lines have none |
 
 ### Updates: when newer versions are offered to us

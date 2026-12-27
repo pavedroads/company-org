@@ -167,7 +167,7 @@ test('Somebody puts the name in quotes: a line has the one form that all our pro
   // The name from before of a wiki stands in the file of its team, so the line to write does not say it.
   assert.deepEqual(no({ 'repositories.yaml': list.replace('team-checkout: checkout', '"team-checkout": checkout'), 'teams/checkout.yaml': `was: tills\n${FILES['teams/checkout.yaml']}` }), [like('team-checkout: checkout')])
   // What everybody can read stays right: a remark, an empty line, blanks at the end or in the braces.
-  for (const line of [`${NEW}   # was: payouts`, `${NEW}  `, `# ${OLD}\n\n   # and more\n${NEW}`, `${NOW}: { team: checkout, was: ${OLD} }`, `${NOW}:   {was: ${OLD},team: checkout}`]) assert.deepEqual(no(vouchers(line)), [], line)
+  for (const line of [`${NEW}   # was: tills`, `${NEW}  `, `# ${OLD}\n\n   # and more\n${NEW}`, `${NOW}: { team: checkout, was: ${OLD} }`, `${NOW}:   {was: ${OLD},team: checkout}`]) assert.deepEqual(no(vouchers(line)), [], line)
 })
 
 test('a list that nobody can read gets one answer', () => {

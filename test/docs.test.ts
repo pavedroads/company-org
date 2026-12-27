@@ -37,7 +37,7 @@ test('the README of a folder has a line for each file, and for no other', () => 
 const DRAWN: Record<string, string> = {
   contents: 'code', pull_requests: 'pull requests', workflows: 'workflows', issues: 'issues', deployments: 'deployments', checks: 'checks', actions: 'runs', attestations: 'proofs',
   members: 'members', organization_projects: 'boards', administration: 'repository settings', pages: 'pages', organization_administration: 'organisation settings',
-  organization_personal_access_tokens: 'the list of personal tokens', organization_personal_access_token_requests: 'who asks for one'
+  organization_personal_access_tokens: 'the list of personal tokens', organization_personal_access_token_requests: 'who wants one'
 }
 
 test('the drawing of our Apps says what each one may do, and where it is installed', () => {
