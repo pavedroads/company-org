@@ -34,6 +34,7 @@ export class Settings extends StandIn {
     this.there.set(`${O}/settings/immutable-releases`, immutable)
     this.there.set(`${O}/actions/permissions`, permissions)
     for (const [name, value] of Object.entries(actions)) this.there.set(`${O}/actions/permissions/${name}`, value as Body)
+    for (const { name, id, may, sits } of settings('apps.yaml')) if (sits === 'nowhere') this.there.set(`/apps/pavedroads-${name}`, { id, permissions: { ...may }, events: [] })
 
     // Beside GitHub stands the place where our images lie.
     const github = this.fetch
