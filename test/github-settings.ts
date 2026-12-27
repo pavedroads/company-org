@@ -14,7 +14,7 @@ export class Settings extends StandIn {
   configuration: Body = { id: 7, ...settings('security.yaml').configurations[0] }
   standard = 'public'
   attached = new Set<string>()
-  apps: Body[] = settings('apps.yaml').map((app: Body) => ({ app_id: app.id, app_slug: `pavedroads-${app.name}`, permissions: { ...app.may, metadata: 'read' }, events: [], repository_selection: app.sits === 'everywhere' ? 'all' : 'selected', suspended_at: null }))
+  apps: Body[] = settings('apps.yaml').filter((app: Body) => app.sits !== 'nowhere').map((app: Body) => ({ app_id: app.id, app_slug: `pavedroads-${app.name}`, permissions: { ...app.may, metadata: 'read' }, events: [], repository_selection: app.sits === 'everywhere' ? 'all' : 'selected', suspended_at: null }))
   tokens: Body[] = []
   images = new Map([['images/node-26', true]])
   /** Settings that GitHub says yes to, and does not change. */

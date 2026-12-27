@@ -2,6 +2,7 @@
 import { namesOnGitHub, ORGANISATION, type Org } from './files.ts'
 import { GitHub, GitHubSaid } from './github.ts'
 import { STARTS } from './rules.ts'
+import { isRobot } from './specs/words.js'
 
 export type SeenPerson = { login: string, number: number, maintainer: boolean }
 export type SeenTeam = { slug: string, node: string, description: string, people: SeenPerson[], waiting: string[] }
@@ -38,7 +39,6 @@ export type Seen = {
 }
 
 const O = `/orgs/${ORGANISATION}`
-export const OUR_APPS = ['pave', 'pave-approval', 'org-admin', 'org-settings', 'porthos'].map(name => `${ORGANISATION}-${name}[bot]`)
 type Account = { login: string, id: number }
 
 export async function look(github: GitHub, org: Org, fields: string[], columnsOf: number, { known = [], since }: { known?: string[], since?: string | undefined } = {}): Promise<Seen> {
@@ -126,7 +126,7 @@ async function lookAtBoards(github: GitHub, columnsOf: number): Promise<SeenBoar
     const page: any = await github.graph(`query Boards($organisation: String!, $after: String) {
       organization(login: $organisation) { projectsV2(first: 50, after: $after) {
         pageInfo { hasNextPage endCursor }
-        nodes { id number title closed public shortDescription creator { login } field(name: "Status") { ... on ProjectV2SingleSelectField { options { name } } } }
+        nodes { id number title closed public shortDescription creator { ... on Bot { databaseId } } field(name: "Status") { ... on ProjectV2SingleSelectField { options { name } } } }
       } }
     }`, { organisation: ORGANISATION, after })
     const { nodes, pageInfo } = page.organization.projectsV2
@@ -134,7 +134,7 @@ async function lookAtBoards(github: GitHub, columnsOf: number): Promise<SeenBoar
       boards.push({
         node: board.id, number: board.number, title: board.title, closed: board.closed, public: board.public, about: board.shortDescription ?? '',
         columns: board.number === columnsOf ? (board.field?.options ?? []).map((option: { name: string }) => option.name) : [],
-        ours: board.creator?.login === `${ORGANISATION}-org-admin`
+        ours: isRobot({ id: board.creator?.databaseId }, 'org-admin')
       })
     }
     if (!pageInfo.hasNextPage) return boards
@@ -153,7 +153,7 @@ export async function openIssues(github: GitHub, org: Org, repository: string, s
   const ours = new Set([...org.accounts.values()].map(account => account.number))
   const issues = await github.all(`/repos/${ORGANISATION}/${repository}/issues?state=open${since ? `&since=${since}` : ''}`).catch(error => { if (error.status === 404) return []; throw error })
   return issues.filter(issue => {
-    const byUs = ours.has(issue.user?.id) || OUR_APPS.includes(issue.user?.login)
+    const byUs = ours.has(issue.user?.id) || isRobot(issue.user, 'pave', 'pave-approval', 'org-admin', 'org-settings', 'security-scanning')
     const alarm = issue.labels.some((label: { name: string } | string) => (typeof label === 'string' ? label : label.name) === 'alarm')
     return byUs && !alarm && !issue.pull_request && issue.created_at >= since
   }).map(issue => ({ node: issue.node_id, repository, number: issue.number }))

@@ -1,6 +1,8 @@
 // A stand-in for GitHub: one organisation in memory that answers like the real one, its odd sides included.
 // Tried on the real one on 24 and 25 December: an owner always shows as maintainer of a team, a repository made with a click has no rules,
 // GitHub says yes to a setting that it ignores, no App may change who can see a board, and a new repository holds one commit called "Initial commit".
+import { robots } from '../programs/specs/words.js'
+
 type Body = Record<string, any>
 type Answer = { status: number, body?: unknown, headers?: Record<string, string> }
 export type Repo = Body & { name: string, teams: Map<string, string>, people: Map<number, string>, rulesets: Body[], commits: string[], files: Map<string, string>, issues: Body[] }
@@ -29,9 +31,12 @@ export class StandIn {
 
   constructor() {
     this.person(1, 'a-real-account', 'admin')
+    for (const app of ['pave', 'pave-approval', 'org-admin', 'org-settings', 'security-scanning'] as const) this.person(robots[app], `pavedroads-${app}[bot]`)
     this.board('Template', { columns: COLUMNS })
   }
 
+  /** The number of an account. `a-name#7`: it has this name now, and the number 7. */
+  #number(name: string): number { const [login, number] = name.split('#'); return Number(number ?? [...this.users].find(([, one]) => one === login)?.[0] ?? 0) }
   person(number: number, login: string, role?: 'admin' | 'member'): void {
     this.users.set(number, login)
     if (role) this.members.set(number, role)
@@ -67,7 +72,7 @@ export class StandIn {
   }
   issue(repo: string, login: string, more: Body = {}): Body {
     const number = this.repos.get(repo)!.issues.length + 1
-    const user = { login, id: [...this.users].find(([, name]) => name === login)?.[0] ?? 0 }
+    const user = { login: login.split('#')[0], id: this.#number(login) }
     const issue = { number, node_id: `I_${repo}_${number}`, user, labels: [], created_at: new Date().toISOString(), ...more }
     this.repos.get(repo)!.issues.push(issue)
     return issue
@@ -229,7 +234,7 @@ export class StandIn {
       const from = Number(variables.after ?? 0), nodes = this.boards.slice(from, from + this.pageSize)
       return data({ organization: { projectsV2: {
         pageInfo: { hasNextPage: from + nodes.length < this.boards.length, endCursor: String(from + nodes.length) },
-        nodes: nodes.map(one => ({ ...one, creator: { login: one.creator }, field: { options: one.columns.map(column => ({ name: column })) } }))
+        nodes: nodes.map(one => ({ ...one, creator: /creator { \.\.\. on Bot { databaseId } }/.test(query) && /^pavedroads-/.test(one.creator) ? { databaseId: this.#number(one.creator.replace(/(?=#|$)/, '[bot]')) } : {}, field: { options: one.columns.map(column => ({ name: column })) } }))
       } } })
     }
     if (!board) return no('Could not resolve to a node.')

@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import { FILES, folderWith, github, run, settled } from './company.ts'
 import type { StandIn } from './github.ts'
+import { robots } from '../programs/specs/words.js'
 
 const boardOf = (hub: StandIn, title: string) => hub.boards.find(board => board.title === title)!
 const LATER = '2099-01-01T00:00:00.000Z'
@@ -27,9 +28,9 @@ test('Sofia makes a team', async () => {
   assert.equal(hub.teams.get('merchants')!.description, `Looks after the businesses we serve. Board ${board.number}.`)
 })
 
-test('Two boards called Checkout', async () => {
+for (const creator of ['chloe-dubois', 'pavedroads-org-admin#4711']) test(`Two boards called Checkout, one of ${creator}`, async () => {
   const { hub, before } = await settled()
-  const right = boardOf(hub, 'Checkout'), hers = hub.board('Checkout', { creator: 'chloe-dubois' })
+  const right = boardOf(hub, 'Checkout'), hers = hub.board('Checkout', { creator })
   const after = await run(hub, folderWith(), { before: before.seen })
   assert.ok(after.good, 'every member can make a board, so this is no trouble')
   assert.deepEqual([...right.shared.keys()], ['checkout', 'checkout-product'])
@@ -101,17 +102,18 @@ test('Two that stay away', async () => {
   const { hub, before } = await settled()
   hub.person(99, 'a-stranger')
   hub.issue('product-api-refunds', 'a-stranger', { created_at: LATER })
+  hub.issue('product-api-refunds', 'pavedroads-pave[bot]#4711', { created_at: LATER })                  // it only has the name
   hub.issue('product-api-refunds', 'pavedroads-pave-approval[bot]', { created_at: LATER, labels: [{ name: 'alarm' }] })
   hub.issue('product-api-refunds', 'leila-haddad', { created_at: LATER, pull_request: {} })
   await run(hub, folderWith(), { before: before.seen })
   assert.deepEqual(boardOf(hub, 'Checkout').cards, [])
 })
 
-test('an issue of one of our Apps lands in Inbox', async () => {
+test('an issue of one of our Apps lands in Inbox, whatever name the App has now', async () => {
   const { hub, before } = await settled()
-  const issue = hub.issue('product-api-refunds', 'pavedroads-pave[bot]', { created_at: LATER })
+  const issues = (['pave', 'pave-approval', 'org-admin', 'org-settings', 'security-scanning'] as const).map(app => hub.issue('product-api-refunds', `a-new-name[bot]#${robots[app]}`, { created_at: LATER }))
   await run(hub, folderWith(), { before: before.seen })
-  assert.deepEqual(boardOf(hub, 'Checkout').cards, [issue.node_id])
+  assert.deepEqual(boardOf(hub, 'Checkout').cards, issues.map(issue => issue.node_id))
 })
 
 test('Merchants ends', async () => {
@@ -148,6 +150,14 @@ test('a run that breaks off after making a board does not make a second one', as
   assert.ok(next.good, next.said.join('\n'))
   assert.equal(hub.boards.filter(board => board.title === 'Checkout').length, 1)
   assert.match(hub.teams.get('checkout')!.description, /Board \d+\.$/)
+})
+
+test('somebody else made a board called Checkout before us, also a robot that only has our name: it stays as it is, and Checkout gets one of ours', async () => {
+  const hub = github(), theirs = ['chloe-dubois', 'pavedroads-org-admin#4711', 'pavedroads-pave'].map(creator => hub.board('Checkout', { creator }))
+  const after = await run(hub, folderWith()), ours = hub.boards.filter(board => board.title === 'Checkout' && !theirs.includes(board))
+  assert.ok(after.good, after.said.join('\n'))
+  assert.deepEqual([ours.length, ours[0]?.creator, theirs.map(board => board.shared.size)], [1, 'pavedroads-org-admin', [0, 0, 0]])
+  assert.match(hub.teams.get('checkout')!.description, new RegExp(`Board ${ours[0]!.number}\\.$`))
 })
 
 test('Checkout\'s first pages: the wiki is there, with its rules, and its people can write', async () => {
