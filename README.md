@@ -69,7 +69,7 @@ npm run settings          # needs the right admin:org too: gh auth refresh --sco
 
 To change something by hand, see [The check has stopped](docs/the-check-has-stopped.md#an-owner-by-hand).
 
-There are no releases here: what stands on `main` is what holds. Since 28 December 2026 the approval service counts a commit there only when it came through its page. Any other commit calls Security.
+There are no releases here: what stands on `main` is what holds. Since 28 December 2026 the approval service counts a commit there only when its check `approval` had let it in. Any other commit calls Security.
 
 ## Where the rest is
 
