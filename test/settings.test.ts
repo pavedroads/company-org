@@ -260,7 +260,7 @@ test('a repository that has ended keeps what it has: nobody can change it any mo
   assert.deepEqual(hub.changes, [])
 })
 
-test('until the approval machine answers, main asks for a pull request only', async () => {
+test('where approval is not asked for yet, main asks for a pull request only', async () => {
   const hub = github(), folder = folderWith(LISTS)
   writeFileSync(join(folder, 'settings/rules/where.yaml'), 'wiki: everywhere\ntags: everywhere\nmain: [company-org]\napproval: nowhere\nversions: nowhere\nstarts: nowhere\n')
   await run(hub, folder, { only: ['rules'] })
