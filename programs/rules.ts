@@ -65,7 +65,7 @@ export function rulesFor(repository: Repository, rules: Rules): Rule[] {
     .map(([, rule]) => stands(rules, 'approval', repository) ? rule : withoutApproval(rule))
 }
 
-/** Until the approval machine answers, `main` asks for a pull request only. Otherwise nobody could merge anything. */
+/** Where `where.yaml` does not ask for `approval` yet, `main` asks for a pull request only. */
 function withoutApproval(rule: Rule): Rule {
   const rules = rule.rules.flatMap(one => {
     if (one.type !== 'required_status_checks') return [one]

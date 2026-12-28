@@ -17,4 +17,4 @@ This does not work while somebody has a fork of it. Then the copy of last night 
 
 Cards of a day that has no copy are lost, but never the issues behind them: those live in the repositories.
 
-> Step 2 has no program yet. Until then nobody but an owner can delete a board, and there are two of them.
+> Step 2 has no program yet. Until then nobody but an owner can delete a board.
