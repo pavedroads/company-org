@@ -24,7 +24,7 @@ Some of our programs read `company-org/repositories.yaml` line by line, without 
 
 ### Requirement: The repository of an app says its type and its name
 
-The repository of an app SHALL be called `product-<type>-<app>` (`company-specs/app-file`). A line with the name of the app alone SHALL be refused, with the line to write. One app SHALL have one repository, whatever the type. A name that is neither ours nor the one of an app SHALL be refused.
+The repository of an app SHALL be called `product-<type>-<app>` (`company-specs/app-file`), and keep this name for good: `was` in its line SHALL be refused. So SHALL a line with the name of the app alone, with the line to write. One app SHALL have one repository, whatever the type. A name that is neither ours nor the one of an app SHALL be refused.
 
 #### Scenario: One app, two repositories
 - **GIVEN** `product-api-refunds` belongs to Checkout
@@ -36,6 +36,10 @@ The repository of an app SHALL be called `product-<type>-<app>` (`company-specs/
 - **THEN** the check refuses it, and shows `product-api-statements: merchants`
 - **AND** when somebody merges it all the same, no repository is made
 
+#### Scenario: Somebody wants the repository of another app
+- **WHEN** somebody adds the line `product-api-evil: {team: merchants, was: product-api-refunds}`
+- **THEN** the check refuses it, because the repository of an app keeps its name for good
+
 ### Requirement: One of our own says whose it is
 
 What every team reads or stands in SHALL begin with `company-`: the handbook (`company-handbook`), the files that say who is who (`company-org`), and the contracts between our repositories (`company-specs`). Any other repository of Platform or Security SHALL have the team in front, such as `platform-cli` and `security-guardrails`. Only `.github` SHALL have nothing in front, because GitHub asks for it by that name.
@@ -44,38 +48,33 @@ What every team reads or stands in SHALL begin with `company-`: the handbook (`c
 - **WHEN** Leila opens the list of our repositories on GitHub
 - **THEN** the first word of each name says it: the company, Platform, Security, an app, or the wiki of a team. Only `.github` has none
 
-### Requirement: A repository gets its new name by its line
+### Requirement: One of our own gets its new name by its line
 
-When a line says `was`, such as `product-api-refunds: {team: checkout, was: old-name}`, the repository SHALL get its new name on GitHub within a minute of the merge, and nothing else in it SHALL change. What a run has seen under the old name SHALL count for the new one. The repository of an app that has ended is read-only, so it SHALL keep its name.
+When the line of one of our own says `was`, such as `platform-cli: {team: platform, was: old-name}`, the repository SHALL get its new name on GitHub within a minute of the merge, and nothing else in it SHALL change. What a run has seen under the old name SHALL count for the new one.
 
-#### Scenario: refunds gets its new name
-- **WHEN** the line `old-name: checkout` becomes `product-api-refunds: {team: checkout, was: old-name}`
+#### Scenario: platform-cli gets its new name
+- **WHEN** the line `old-name: platform` becomes `platform-cli: {team: platform, was: old-name}`
 - **THEN** within a minute of the merge the repository has its new name, and commits, issues, versions, rules and rights are as they were
 
 #### Scenario: A run breaks off right after the new name
 - **WHEN** GitHub gives no more answers from that moment on
 - **THEN** the next run does what is left, and makes no second repository
 
-#### Scenario: An app that has ended keeps the name of its repository
-- **GIVEN** refunds has ended
-- **WHEN** somebody writes a new name into its line
-- **THEN** the check refuses it, and shows the line as it was
-
 #### Scenario: A list still says the old name
-- **WHEN** refunds gets its new name, and `where.yaml` still says the old one
+- **WHEN** `platform-cli` gets its new name, and `where.yaml` still says the old one
 - **THEN** the check names that line, and the name to write there
 - **AND** when somebody merges it all the same, every run is red until the list is right, a new app of that time gets every rule, and nobody loses one
 
 ### Requirement: The name from before stands there for one run
 
-`was` SHALL be the name right before this one, of the same app or of the same repository of ours, and nothing else. It SHALL go with a later change, once GitHub has the new name and our programs run with the new words: from then on none of them asks this list for an old one. When it goes too early, no program SHALL make an empty repository, and Security is told what to write.
+`was` SHALL be the name right before this one, of the same repository, and nothing else. It SHALL go with a later change, once GitHub has the new name and our programs run with the new words: from then on none of them asks this list for an old one. When it goes too early, no program SHALL make an empty repository, and Security is told what to write.
 
-#### Scenario: Somebody wants the repository of another app
-- **WHEN** somebody adds the line `product-api-evil: merchants` with the old name of refunds as `was`
-- **THEN** the check refuses it, because `was` names the same app
+#### Scenario: Somebody names another one of ours
+- **WHEN** a change writes `platform-cli: {team: platform, was: platform-clusters}`
+- **THEN** the check refuses it, because `was` names the same repository
 
 #### Scenario: GitHub has the new name
-- **WHEN** a change makes `product-api-refunds: checkout` of the line with `was`
+- **WHEN** a change makes `platform-cli: platform` of the line with `was`
 - **THEN** the check lets it in, and the next run finds nothing to change
 
 #### Scenario: The name from before goes too early
@@ -87,13 +86,13 @@ When a line says `was`, such as `product-api-refunds: {team: checkout, was: old-
 
 When both names of a repository are on GitHub, or neither of them, no program SHALL give a name or a right, or make a repository, and Security is told. The rules of the one with the new name go on (`company-org/github-settings`).
 
-#### Scenario: Somebody makes a new refunds
-- **GIVEN** refunds has its new name
+#### Scenario: Somebody makes a new repository with the old name
+- **GIVEN** `platform-cli` has its new name
 - **WHEN** an owner makes a repository with the old one by hand
 - **THEN** both stay as they are, nobody new gets in, and Security is told
 
 #### Scenario: Nothing is left under either name
-- **GIVEN** an owner deleted refunds before it got its new name
+- **GIVEN** an owner deleted `platform-cli` before it got its new name
 - **WHEN** the run looks for it
 - **THEN** it makes no empty one, and Security is told
 

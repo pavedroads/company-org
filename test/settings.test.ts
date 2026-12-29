@@ -9,10 +9,10 @@ import { githubApps } from '../programs/company-specs/words.js'
 import { FILES, folderWith, old } from './company.ts'
 import { Settings } from './github-settings.ts'
 
-/** An invented app that gets a new name in some of these tests. */
-const NOW = 'product-api-vouchers', OLD = old(NOW)
+/** One of our own, which gets a new name in some of these tests. */
+const NOW = 'platform-agents', OLD = old(NOW)
 const NAMES = ['company-org', 'product-api-refunds', 'product-api-payouts', 'product-web-merchant-app', 'platform-deployments', 'platform-images', NOW]
-const LISTS = { 'repositories.yaml': `${FILES['repositories.yaml']}platform-images: platform\n${NOW}: checkout\n` }
+const LISTS = { 'repositories.yaml': `${FILES['repositories.yaml']}platform-images: platform\n${NOW}: platform\n` }
 
 function github(names = NAMES): Settings {
   const hub = new Settings()
@@ -56,16 +56,16 @@ test('a merge calls nobody for what it brings itself, and Security for what some
   assert.ok((await run(await settled(), folder, { before: join(before, 'nothing-here') })).details.length > 1, 'when nobody knows how it was, Security hears everything')
 })
 
-/** The files before vouchers got its new name, and with it. Another rule changes in the same merge, and one list names vouchers. */
+/** The files before agents got its new name, and with it. Another rule changes in the same merge, and one list names agents. */
 function newName(): { before: string, folder: string } {
-  const line = (text: string) => ({ 'repositories.yaml': LISTS['repositories.yaml'].replace(`${NOW}: checkout`, text) })
-  const before = folderWith(line(`${OLD}: checkout`)), folder = folderWith(line(`${NOW}: {team: checkout, was: ${OLD}}`)), tags = join(folder, 'settings/rules/tags.json')
+  const line = (text: string) => ({ 'repositories.yaml': LISTS['repositories.yaml'].replace(`${NOW}: platform`, text) })
+  const before = folderWith(line(`${OLD}: platform`)), folder = folderWith(line(`${NOW}: {team: platform, was: ${OLD}}`)), tags = join(folder, 'settings/rules/tags.json')
   for (const [place, name] of [[before, OLD], [folder, NOW]] as const) writeFileSync(join(place, 'settings/rules/where.yaml'), `wiki: everywhere\ntags: everywhere\nmain: everywhere\napproval: {everywhereBut: [${name}]}\nversions: everywhere\nstarts: everywhere\n`)
   writeFileSync(tags, readFileSync(tags, 'utf8').replace(/"include": *\[[^\]]*\]/, '"include": ["refs/tags/another-*"]'))
   return { before, folder }
 }
 
-/** GitHub as the files before say, while vouchers has its old name. No run makes that any more, because the check refuses such a list. */
+/** GitHub as the files before say, while agents has its old name. No run makes that any more, because the check refuses such a list. */
 async function early(before: string): Promise<Settings> {
   const hub = github(), folder = folderWith(LISTS), where = 'settings/rules/where.yaml'
   writeFileSync(join(folder, where), readFileSync(join(before, where), 'utf8').replace(OLD, NOW))
@@ -129,9 +129,9 @@ test('our own get their new names in this minute: every rule stays, every image 
 test('both names are there: the rules of the one with the new name go on, and the other one stops nobody', async () => {
   const hub = await settled(), { folder } = newName()
   hub.repo(OLD, { private: true })
-  rule(hub, NOW, 'versions').enforcement = 'disabled'
+  rule(hub, NOW, 'main').enforcement = 'disabled'
   assert.ok((await run(hub, folder)).good, 'GitHub answers no question about the rules of a private one')
-  assert.equal(rule(hub, NOW, 'versions').enforcement, 'active')
+  assert.equal(rule(hub, NOW, 'main').enforcement, 'active')
   assert.deepEqual(hub.repos.get(OLD)!.rulesets, [])
 })
 

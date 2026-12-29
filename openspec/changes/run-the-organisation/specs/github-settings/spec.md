@@ -24,7 +24,7 @@ What a merge brings is not on GitHub yet when the run after it looks. That SHALL
 - **AND** Security is told about refunds, and about no other repository
 
 #### Scenario: A rule was off when the repository got its new name
-- **GIVEN** somebody switched a rule off by hand in refunds
+- **GIVEN** somebody switched a rule off by hand in `platform-cli`
 - **WHEN** a merge minutes later gives the repository its new name (`company-org/repositories`)
 - **THEN** the rule is on again, and Security is told, whichever of the two programs was faster
 

@@ -27,8 +27,8 @@ export const FILES: Record<string, string> = {
   'teams/security.yaml': team('security', 'Writes the rules', 'amara-mensah: security, daniel-cho: security')
 }
 export const TODAY = '2026-12-25'
-/** The name of a repository right before this one, the only one that the check takes as `was`. These names go when nothing in production was signed under them any more. */
-export const old = (name: string): string => name.replace(/^product-/, 'app-').replace(/^(company|platform|security)-/, '')
+/** The name of one of our own right before this one, the only one that the check takes as `was`. */
+export const old = (name: string): string => name.replace(/^(company|platform|security)-/, '')
 
 export type Files = Record<string, string | null>
 /** A new folder that is gone when the tests end, also when one of them fails or breaks off. */
