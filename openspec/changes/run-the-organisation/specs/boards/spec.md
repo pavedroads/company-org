@@ -47,8 +47,8 @@ An issue that one of us or one of our Apps opens in a repository of the team SHA
 - **THEN** no card appears, until Leila adds one for the stranger's
 
 #### Scenario: An issue from just before a new name
-- **WHEN** Leila opens an issue in refunds, and minutes later the repository gets its new name (`company-org/repositories`)
-- **THEN** within the hour it is a card in Checkout's Inbox
+- **WHEN** Elin opens an issue in `platform-cli`, and minutes later the repository gets its new name (`company-org/repositories`)
+- **THEN** within the hour it is a card in Platform's Inbox
 
 ### Requirement: A board is closed, never deleted
 

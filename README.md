@@ -55,7 +55,7 @@ Two programs compare GitHub with these files, after every merge and once an hour
 | [`people.yml`](.github/workflows/people.yml) | `org-admin` | people, teams, repositories, boards, wikis |
 | [`settings.yml`](.github/workflows/settings.yml) | `org-settings` | the organisation, Actions, the guards against flaws and lost keys, the rules |
 
-Both say what differs before they change anything. No call that deletes a repository, a board or a team is on their lists. The first one takes nobody out when three people or half of a team would go at once, and asks Security instead. A repository that somebody deleted is told, and never made again as an empty one. One whose line says a new name gets it, and [nothing else in it changes](docs/a-repository-gets-a-new-name.md). Everybody can read their runs, and what they keep for the next one, so they name nobody who does not stand in our files.
+Both say what differs before they change anything. No call that deletes a repository, a board or a team is on their lists. The first one takes nobody out when three people or half of a team would go at once, and asks Security instead. A repository that somebody deleted is told, and never made again as an empty one. One of our own whose line says a new name gets it, and [nothing else in it changes](docs/a-repository-gets-a-new-name.md). Everybody can read their runs, and what they keep for the next one, so they name nobody who does not stand in our files.
 
 An owner can run them by hand, and without `--write` they only look:
 

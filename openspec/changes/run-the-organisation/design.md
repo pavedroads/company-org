@@ -35,7 +35,7 @@ an-auditor: {reason: yearly audit, until: 2027-01-20}         # guests.yaml
 github: {platform: a-real-account, security: no second person}  # strong-accounts.yaml, no separate account yet
 ```
 
-**`was` ties two names together for one run,** `product-api-refunds: {team: checkout, was: old-name}`. Afterwards the words in `company-specs` know what a repository was called, and the line says no more than whose it is. The new name comes first in a run, and everything else is compared as if it were there already: so one change can bring a new name, a new team and a new person. Looked at: GitHub's own number of the repository in each line. It would prove that two names are one repository, but nobody can read it, and a new app has none before the merge.
+**`was` ties two names together for one run,** `platform-cli: {team: platform, was: old-name}`. Afterwards the line says no more than whose it is. Only one of our own can have it: the repository of an app keeps its name for good, because images, signatures and old links carry it. The new name comes first in a run, and everything else is compared as if it were there already: so one change can bring a new name, a new team and a new person. Looked at: GitHub's own number of the repository in each line. It would prove that two names are one repository, but nobody can read it, and a new app has none before the merge.
 
 The number of a board stands in the description of its GitHub team, because `org-admin` may not write files.
 
